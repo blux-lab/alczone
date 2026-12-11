@@ -522,11 +522,23 @@ async function startServer(): Promise<void> {
     res.json({ squad: updated });
   });
 
+  const server = http.createServer(app);
+  const wss = new WebSocketServer({ noServer: true });
+
   // Vite dev middleware or production static assets
   if (process.env.NODE_ENV !== 'production') {
+    process.env.DISABLE_HMR = 'true';
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        allowedHosts: true,
+        ws: {
+          server,
+          path: '/vite-hmr',
+        },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -538,8 +550,16 @@ async function startServer(): Promise<void> {
     });
   }
 
-  const server = http.createServer(app);
-  const wss = new WebSocketServer({ server, path: '/ws' });
+  server.on('upgrade', (request, socket, head) => {
+    const parsed = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
+    if (parsed.pathname === '/ws') {
+      wss.handleUpgrade(request, socket, head, (ws) => {
+        wss.emit('connection', ws, request);
+      });
+    } else if (process.env.NODE_ENV === 'production') {
+      socket.destroy();
+    }
+  });
 
   wss.on('connection', (ws: ClientSocket, req) => {
     const parsedUrl = new URL(req.url || '/ws', `http://${req.headers.host || 'localhost'}`);

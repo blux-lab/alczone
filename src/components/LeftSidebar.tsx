@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { Channel, PresenceStatus, SquadSettings, SquadUser, VoiceParticipant } from '../types/app';
 import { ALCATRAZ_EMBLEM_URL, Avatar } from './Avatar';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface LeftSidebarProps {
   squad: SquadSettings;
@@ -206,7 +207,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
         </nav>
 
         {/* Quick Admin & Settings Bar */}
-        <div className="border-t border-slate-800/80 px-2.5 py-2">
+        <div className="space-y-1.5 border-t border-slate-800/80 px-2.5 py-2">
+          <PWAInstallButton variant="compact" />
           <div className="flex items-center gap-1.5">
             <button
               type="button"

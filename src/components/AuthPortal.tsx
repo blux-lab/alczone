@@ -3,6 +3,7 @@ import { KeyRound, Lock, ShieldCheck, UserPlus } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import type { AuthBootstrapState, SquadUser } from '../types/app';
 import { ALCATRAZ_EMBLEM_URL } from './Avatar';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface AuthPortalProps {
   bootstrap: AuthBootstrapState;
@@ -100,13 +101,14 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
             </p>
           </div>
 
-          <div className="mt-6 border-t border-slate-800/80 pt-4 text-xs text-slate-400">
+          <div className="mt-6 space-y-3 border-t border-slate-800/80 pt-4 text-xs text-slate-400">
             <div className="flex items-center justify-between">
               <span>Takim Kontenjani</span>
               <span className="font-mono font-semibold text-slate-200 tabular-nums">
                 {bootstrap.memberCount} / {bootstrap.maxMembers} Uye
               </span>
             </div>
+            <PWAInstallButton variant="full" />
           </div>
         </div>
 

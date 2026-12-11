@@ -4,6 +4,7 @@ import { AuthPortal } from './components/AuthPortal';
 import { ALCATRAZ_EMBLEM_URL } from './components/Avatar';
 import { ChatPanel } from './components/ChatPanel';
 import { LeftSidebar } from './components/LeftSidebar';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { RightVoicePanel } from './components/RightVoicePanel';
 import { SettingsModal } from './components/SettingsModal';
 import { api, ApiError } from './lib/api';
@@ -721,6 +722,8 @@ export default function App() {
           onClose={() => setShowAdmin(false)}
         />
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

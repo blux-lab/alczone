@@ -19,7 +19,7 @@
         "arch": ["x64"]
       }
     ],
-    "icon": "public/assets/aistudio/Neon_Alcatraz_Zone_Gaming_Amblemi_38b97112.png"
+    "icon": "public/icon.ico"
   },
   "nsis": {
     "oneClick": false,
