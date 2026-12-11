@@ -1,0 +1,30 @@
+{
+  "appId": "com.alcatrazzone.desktop",
+  "productName": "ALCATRAZ ZONE",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "server.ts",
+    "server/**/*",
+    "src/types/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "public/assets/aistudio/Neon_Alcatraz_Zone_Gaming_Amblemi_38b97112.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  }
+}

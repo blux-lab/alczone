@@ -1,0 +1,6 @@
+{
+  "name": "ALCATRAZ ZONE",
+  "description": "YOUR TEAM. YOUR ZONE. YOUR RULES. Maksimum 5 kisilik ozel davetli gercek zamanli sesli ve yazili takim iletisim uygulamasi.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

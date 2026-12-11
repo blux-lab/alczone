@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ALCATRAZ ZONE — Sunucu Baglantisi</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #070911;
+        color: #edf2f7;
+        font-family: system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        width: 440px;
+        background: #0b0f1a;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .logo {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+      }
+      h1 {
+        margin: 18px 0 6px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 18px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #94a3b8;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #cbd5e1;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #1e293b;
+        background: #070911;
+        color: #ffffff;
+        font-size: 13px;
+        outline: none;
+      }
+      input:focus {
+        border-color: #9333ea;
+      }
+      .error {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #fda4af;
+        display: none;
+      }
+      button {
+        margin-top: 16px;
+        width: 100%;
+        padding: 11px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #9333ea, #0ea5e9);
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover { opacity: 0.94; }
+    </style>
+  </head>
+  <body>
+    <form class="card" id="connectForm">
+      <img
+        class="logo"
+        src="../public/assets/aistudio/Neon_Alcatraz_Zone_Gaming_Amblemi_38b97112.png"
+        alt="ALCATRAZ ZONE"
+      />
+      <h1>Sunucuya Baglan</h1>
+      <p>
+        Render veya kendi sunucu adresinizi girin. Bu ayar kaydedilir ve tum takim uyeleri ayni
+        adrese baglanir.
+      </p>
+      <label for="serverUrl">Sunucu Adresi (URL)</label>
+      <input
+        id="serverUrl"
+        type="url"
+        required
+        placeholder="https://alcatraz-zone.onrender.com"
+        value=""
+      />
+      <div class="error" id="errBox"></div>
+      <button type="submit">Kaydet ve Baglan</button>
+    </form>
+
+    <script>
+      const input = document.getElementById('serverUrl');
+      const errBox = document.getElementById('errBox');
+      window.alcatrazDesktop.getSavedServerUrl().then((saved) => {
+        input.value = saved || 'http://127.0.0.1:3000';
+      });
+
+      document.getElementById('connectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.style.display = 'none';
+        const val = input.value.trim();
+        try {
+          const parsed = new URL(val);
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+            throw new Error('Gecersiz protokol');
+          }
+          await window.alcatrazDesktop.setServerUrl(parsed.origin);
+        } catch {
+          errBox.textContent = 'Lutfen https:// veya http:// ile baslayan gecerli bir adres girin.';
+          errBox.style.display = 'block';
+        }
+      });
+    </script>
+  </body>
+</html>
