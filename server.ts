@@ -48,6 +48,32 @@ import type { PresenceStatus, SquadUser, VoiceParticipant } from './src/types/ap
 
 dotenv.config();
 
+const attempts = new Map<string, { count: number; expires: number }>();
+const requireRoomCode: express.RequestHandler = (req, res, next) => {
+  const now = Date.now();
+  const ip = req.ip || 'unknown';
+  for (const [key, entry] of attempts) {
+    if (entry.expires <= now) attempts.delete(key);
+  }
+  const window = attempts.get(ip) ?? { count: 0, expires: now + 60000 };
+  attempts.set(ip, window);
+  if (++window.count > 20) {
+    res.status(429).json({ error: 'Bir dakika sonra yeniden dene.' });
+    return;
+  }
+  const founder = req.path.endsWith('/setup-admin');
+  const expected = founder ? process.env.AZ_SETUP_CODE : process.env.AZ_ROOM_CODE;
+  if (!expected || (founder && (expected.length < 12 || expected === process.env.AZ_ROOM_CODE))) {
+    res.status(503).json({ error: 'Sunucu erişim kodu yapılandırılmadı.' });
+    return;
+  }
+  if (req.body?.roomCode !== expected) {
+    res.status(401).json({ error: 'Erişim kodu geçersiz.' });
+    return;
+  }
+  next();
+};
+
 const PORT = Number(process.env.PORT) || 3000;
 const USERNAME_REGEX = /^[a-zA-Z0-9_.-]{3,24}$/;
 
@@ -144,7 +170,7 @@ async function startServer(): Promise<void> {
   });
 
   // First-run Founder Admin bootstrap (atomically locks once first admin exists)
-  app.post('/api/auth/setup-admin', (req, res) => {
+  app.post('/api/auth/setup-admin', requireRoomCode, (req, res) => {
     try {
       const { username, displayName, password, avatarUrl } = req.body ?? {};
       const cleanUser = typeof username === 'string' ? username.trim() : '';
@@ -182,7 +208,7 @@ async function startServer(): Promise<void> {
         return;
       }
       if (msg === 'SQUAD_FULL') {
-        res.status(403).json({ error: 'Takim kontenjani dolu (maksimum 5 uye).' });
+        res.status(403).json({ error: 'Takim kontenjani dolu (maksimum 10 uye).' });
         return;
       }
       res.status(500).json({ error: 'Kurucu hesabi olusturulurken hata olustu.' });
@@ -190,7 +216,7 @@ async function startServer(): Promise<void> {
   });
 
   // Standard login
-  app.post('/api/auth/login', (req, res) => {
+  app.post('/api/auth/login', requireRoomCode, (req, res) => {
     const { username, password } = req.body ?? {};
     const cleanUser = typeof username === 'string' ? username.trim() : '';
     const rawPassword = typeof password === 'string' ? password : '';
@@ -214,8 +240,8 @@ async function startServer(): Promise<void> {
     res.json({ user: { ...safeUser, presence: 'online' } });
   });
 
-  // Invite-only registration (server enforces max 5 users atomically)
-  app.post('/api/auth/register-invite', (req, res) => {
+  // Room or invite registration (server enforces max 10 users atomically)
+  app.post('/api/auth/register-invite', requireRoomCode, (req, res) => {
     try {
       const { inviteCode, username, displayName, password, avatarUrl } = req.body ?? {};
       const cleanCode = typeof inviteCode === 'string' ? inviteCode.trim().toUpperCase() : '';
@@ -223,10 +249,7 @@ async function startServer(): Promise<void> {
       const cleanDisplay = typeof displayName === 'string' ? displayName.trim() : cleanUser;
       const rawPassword = typeof password === 'string' ? password : '';
 
-      if (!cleanCode) {
-        res.status(400).json({ error: 'Davet kodu zorunludur.' });
-        return;
-      }
+
       if (!USERNAME_REGEX.test(cleanUser)) {
         res.status(400).json({ error: 'Kullanici adi 3-24 karakter arasinda ve harf/rakam/._- icermelidir.' });
         return;
@@ -247,7 +270,7 @@ async function startServer(): Promise<void> {
         displayName: cleanDisplay,
         passwordHash: hashPassword(rawPassword),
         avatarUrl: safeAvatar,
-        inviteCode: cleanCode,
+        inviteCode: cleanCode || null,
       });
 
       issueSessionCookie(res, user.id);
@@ -256,7 +279,7 @@ async function startServer(): Promise<void> {
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (msg === 'SQUAD_FULL') {
-        res.status(403).json({ error: 'Takim kontenjani dolu (maksimum 5 uye).' });
+        res.status(403).json({ error: 'Takim kontenjani dolu (maksimum 10 uye).' });
         return;
       }
       if (msg === 'INVITE_INVALID') {
@@ -449,10 +472,10 @@ async function startServer(): Promise<void> {
     res.json({ invites: listInvites() });
   });
 
-  // Admin: generate single-use invite (blocks if squad already at 5 members)
+  // Admin: generate single-use invite (blocks if squad already at 10 members)
   app.post('/api/admin/invites', requireAuth, requireAdmin, (req: AuthedRequest, res) => {
     if (getMemberCount() >= MAX_SQUAD_MEMBERS) {
-      res.status(403).json({ error: 'Takim zaten maksimum 5 uyeye ulasmis durumda.' });
+      res.status(403).json({ error: 'Takim zaten maksimum 10 uyeye ulasmis durumda.' });
       return;
     }
     const invite = createInvite(generateInviteCode(), req.user!.id, 72);
@@ -489,7 +512,7 @@ async function startServer(): Promise<void> {
     res.json({ ok: true });
   });
 
-  // Admin: remove a squad member (frees up one of the 5 slots)
+  // Admin: remove a squad member (frees up one of the 10 slots)
   app.delete('/api/admin/users/:userId', requireAuth, requireAdmin, (req, res) => {
     const userId = String(req.params.userId);
     const ok = removeMember(userId);
@@ -629,7 +652,7 @@ async function startServer(): Promise<void> {
           (p) => p.roomId === roomId && p.userId !== user.id
         );
         if (membersInRoom.length >= MAX_SQUAD_MEMBERS) {
-          sendJson(ws, { type: 'voice:error', error: 'Ses odasi maksimum 5 kisi kapasitesine ulasti.' });
+          sendJson(ws, { type: 'voice:error', error: 'Ses odasi maksimum 10 kisi kapasitesine ulasti.' });
           return;
         }
 

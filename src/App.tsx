@@ -73,7 +73,7 @@ export default function App() {
     squadName: 'ALCATRAZ ZONE',
     tagline: 'YOUR TEAM. YOUR ZONE. YOUR RULES.',
     rules: '',
-    maxMembers: 5,
+    maxMembers: 10,
   });
   const [channels, setChannels] = useState<Channel[]>([]);
   const [users, setUsers] = useState<SquadUser[]>([]);

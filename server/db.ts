@@ -12,7 +12,7 @@ import type {
   UserStatus,
 } from '../src/types/app.ts';
 
-export const MAX_SQUAD_MEMBERS = 5;
+export const MAX_SQUAD_MEMBERS = 10;
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 if (!fs.existsSync(DATA_DIR)) {
@@ -101,7 +101,7 @@ if (!settingsRow) {
   ).run(
     'ALCATRAZ ZONE',
     'YOUR TEAM. YOUR ZONE. YOUR RULES.',
-    'Maksimum 5 ozel uye. Davetsiz erisim yasaktir. Ses odasinda net ve saygili iletisim esastir.',
+    'Maksimum 10 ozel uye. Oda kodunu ekip içinde tut. Ses odasinda net ve saygili iletisim esastir.',
     now
   );
 }
@@ -114,7 +114,7 @@ if (Number(channelCountRow.cnt) === 0) {
   insertChannel.run('genel-sohbet', 'genel-sohbet', 'text', 'Takim ana sohbet ve koordinasyon kanali', 1);
   insertChannel.run('taktik-odasi', 'taktik-odasi', 'text', 'Oyun stratejileri, kadro ve mac notlari', 2);
   insertChannel.run('duyurular', 'duyurular', 'text', 'Kurucu duyurulari ve ekip kurallari', 3);
-  insertChannel.run('ana-ses-odasi', 'Ana Ses Odasi', 'voice', 'Takim sesli iletisim odasi (Maks. 5 Kisi)', 4);
+  insertChannel.run('ana-ses-odasi', 'Ana Ses Odasi', 'voice', 'Takim sesli iletisim odasi (Maks. 10 Kisi)', 4);
   insertChannel.run('taktik-ses', 'Taktik Ses', 'voice', 'Ozel strateji ve mac ses odasi', 5);
 }
 
@@ -246,7 +246,7 @@ export function createAdminAtomic(params: {
         `msg-${createdAt}-welcome`,
         'duyurular',
         params.id,
-        'ALCATRAZ ZONE kuruldu. Maksimum 5 ozel uye kontenjani aktif — davet kodlari Yonetici Panelinden olusturulabilir.',
+        'ALCATRAZ ZONE kuruldu. Maksimum 10 ozel uye kontenjani aktif — davet kodlari Yonetici Panelinden olusturulabilir.',
         createdAt
       );
     }
@@ -274,7 +274,7 @@ export function registerWithInviteAtomic(params: {
   displayName: string;
   passwordHash: string;
   avatarUrl: string;
-  inviteCode: string;
+  inviteCode: string | null;
 }): SquadUser {
   db.exec('BEGIN IMMEDIATE');
   try {
@@ -282,18 +282,20 @@ export function registerWithInviteAtomic(params: {
     if (count >= MAX_SQUAD_MEMBERS) {
       throw new Error('SQUAD_FULL');
     }
-    const invite = db
-      .prepare('SELECT code, expires_at, used_by FROM invites WHERE upper(code) = upper(?)')
-      .get(params.inviteCode) as { code: string; expires_at: number; used_by: string | null } | undefined;
-
-    if (!invite) {
-      throw new Error('INVITE_INVALID');
-    }
-    if (invite.used_by) {
-      throw new Error('INVITE_USED');
-    }
-    if (Number(invite.expires_at) < Date.now()) {
-      throw new Error('INVITE_EXPIRED');
+    if (params.inviteCode !== null) {
+      const invite = db
+        .prepare('SELECT code, expires_at, used_by FROM invites WHERE upper(code) = upper(?)')
+        .get(params.inviteCode) as { code: string; expires_at: number; used_by: string | null } | undefined;
+  
+      if (!invite) {
+        throw new Error('INVITE_INVALID');
+      }
+      if (invite.used_by) {
+        throw new Error('INVITE_USED');
+      }
+      if (Number(invite.expires_at) < Date.now()) {
+        throw new Error('INVITE_EXPIRED');
+      }
     }
 
     const existingUsername = db
@@ -308,11 +310,13 @@ export function registerWithInviteAtomic(params: {
       "INSERT INTO users (id, username, display_name, password_hash, role, status, avatar_url, created_at) VALUES (?, ?, ?, ?, 'member', 'active', ?, ?)"
     ).run(params.id, params.username, params.displayName, params.passwordHash, params.avatarUrl, createdAt);
 
-    db.prepare('UPDATE invites SET used_by = ?, used_at = ? WHERE code = ?').run(
-      params.id,
-      createdAt,
-      invite.code
-    );
+    if (params.inviteCode !== null) {
+      db.prepare('UPDATE invites SET used_by = ?, used_at = ? WHERE code = ?').run(
+        params.id,
+        createdAt,
+        params.inviteCode
+      );
+    }
 
     db.exec('COMMIT');
     return {
