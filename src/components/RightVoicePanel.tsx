@@ -36,10 +36,10 @@ interface RightVoicePanelProps {
 }
 
 const CONNECTION_TEXT: Record<VoiceTelemetry['connectionState'], string> = {
-  disconnected: 'Hazir',
-  connecting: 'Baglaniyor...',
-  connected: 'Ses Bagli',
-  reconnecting: 'Yeniden Baglaniyor...',
+  disconnected: 'Hazır',
+  connecting: 'Bağlanıyor...',
+  connected: 'Ses Bağlı',
+  reconnecting: 'Yeniden Bağlanıyor...',
 };
 
 export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
@@ -82,7 +82,7 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-sky-400">
                   <Volume2 className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{primaryRoom?.name ?? 'Ana Ses Odasi'}</span>
+                  <span className="truncate">{primaryRoom?.name ?? 'Ana Ses Odası'}</span>
                 </div>
                 <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-400">
                   <span className="inline-flex items-center gap-1">
@@ -123,9 +123,9 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
               >
                 <span className="flex items-center gap-1.5">
                   <Radio className="h-3 w-3" />
-                  <span>Bas-Konus ({audioPrefs.pushToTalkKey})</span>
+                  <span>Bas-Konuş ({audioPrefs.pushToTalkKey})</span>
                 </span>
-                <span className="font-medium">{pttActive ? 'Acik' : 'Beklemede'}</span>
+                <span className="font-medium">{pttActive ? 'Açık' : 'Beklemede'}</span>
               </div>
             )}
 
@@ -133,7 +133,7 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
             <div className="mt-3 space-y-2.5">
               {roomParticipants.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-slate-800 px-3 py-3 text-center text-xs text-slate-500">
-                  Odada su an kimse yok. Konusmaya baslamak icin katil.
+                  Odada şu an kimse yok. Konuşmaya başlamak için katıl.
                 </div>
               ) : (
                 roomParticipants.map((participant) => {
@@ -161,10 +161,10 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
                             </div>
                             <div className="text-[11px] text-slate-400">
                               {participant.deafened
-                                ? 'Sagirlastrildi'
+                                ? 'Ses kapalı'
                                 : participant.muted
-                                  ? 'Mikrofon Kapali'
-                                  : 'Bagli'}
+                                  ? 'Mikrofon Kapalı'
+                                  : 'Bağlı'}
                             </div>
                           </div>
                         </div>
@@ -213,7 +213,7 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold whitespace-nowrap text-rose-200 transition-colors hover:bg-rose-500/25"
                 >
                   <PhoneOff className="h-3.5 w-3.5" />
-                  <span>Odadan Ayril</span>
+                  <span>Odadan Ayrıl</span>
                 </button>
               ) : (
                 <button
@@ -222,15 +222,15 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#0EA5E9] px-3 py-2 text-xs font-semibold whitespace-nowrap text-white transition-opacity hover:opacity-95"
                 >
                   <Volume2 className="h-3.5 w-3.5" />
-                  <span>Ses Odasina Katil</span>
+                  <span>Ses Odasına Katıl</span>
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={onToggleMute}
-                title={muted ? 'Mikrofonu Ac' : 'Mikrofonu Kapat'}
-                aria-label={muted ? 'Mikrofonu Ac' : 'Mikrofonu Kapat'}
+                title={muted ? 'Mikrofonu Aç' : 'Mikrofonu Kapat'}
+                aria-label={muted ? 'Mikrofonu Aç' : 'Mikrofonu Kapat'}
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                   muted
                     ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
@@ -243,8 +243,8 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
               <button
                 type="button"
                 onClick={onToggleDeafen}
-                title={deafened ? 'Kulakligi Ac' : 'Kulakligi Kapat'}
-                aria-label={deafened ? 'Kulakligi Ac' : 'Kulakligi Kapat'}
+                title={deafened ? 'Kulaklığı Aç' : 'Kulaklığı Kapat'}
+                aria-label={deafened ? 'Kulaklığı Aç' : 'Kulaklığı Kapat'}
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                   deafened
                     ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
@@ -257,10 +257,10 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
           </div>
         </div>
 
-        {/* Squad Roster (Max 5 Members) */}
+        {/* Squad Roster (Max 10 Members) */}
         <div className="flex-1 overflow-y-auto p-4">
           <div className="mb-2 flex items-center justify-between text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-            <span>Cevrimici Uyeler</span>
+            <span>Çevrimiçi Üyeler</span>
             <span className="font-mono tabular-nums">{onlineUsers.length}</span>
           </div>
 
@@ -295,7 +295,7 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
                       )}
                     </div>
                     <div className="truncate text-[11px] text-slate-500">
-                      {u.presence === 'idle' ? 'Bosta' : 'Cevrimici'}
+                      {u.presence === 'idle' ? 'Boşta' : 'Çevrimiçi'}
                     </div>
                   </div>
                 </button>
@@ -306,7 +306,7 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
           {offlineUsers.length > 0 && (
             <div className="mt-5">
               <div className="mb-2 flex items-center justify-between text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                <span>Cevrimdisi</span>
+                <span>Çevrimdışı</span>
                 <span className="font-mono tabular-nums">{offlineUsers.length}</span>
               </div>
               <div className="space-y-1">
@@ -327,7 +327,7 @@ export const RightVoicePanel: React.FC<RightVoicePanelProps> = React.memo(
                       <div className="truncate text-xs font-medium text-slate-300">
                         {u.displayName}
                       </div>
-                      <div className="truncate text-[11px] text-slate-500">Cevrimdisi</div>
+                      <div className="truncate text-[11px] text-slate-500">Çevrimdışı</div>
                     </div>
                   </button>
                 ))}

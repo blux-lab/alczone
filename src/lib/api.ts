@@ -33,7 +33,7 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new ApiError(
-      typeof data.error === 'string' ? data.error : 'Sunucu istegi basarisiz oldu.',
+      typeof data.error === 'string' ? data.error : 'Sunucu isteği başarısız oldu.',
       res.status
     );
   }
@@ -46,7 +46,7 @@ export const api = {
   setupAdmin: (payload: {
     username: string;
     displayName: string;
-    password: string;
+    password: string; roomCode: string;
     avatarUrl?: string;
   }) =>
     request<{ user: SquadUser }>('/api/auth/setup-admin', {
@@ -54,7 +54,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  login: (payload: { username: string; password: string }) =>
+  login: (payload: { username: string; password: string; roomCode: string }) =>
     request<{ user: SquadUser }>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -64,7 +64,7 @@ export const api = {
     inviteCode: string;
     username: string;
     displayName: string;
-    password: string;
+    password: string; roomCode: string;
     avatarUrl?: string;
   }) =>
     request<{ user: SquadUser }>('/api/auth/register-invite', {

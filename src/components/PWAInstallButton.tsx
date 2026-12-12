@@ -26,7 +26,7 @@ export const OfflineIndicator: React.FC = () => {
       className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg border border-amber-500/40 bg-[#101626] px-3 py-2 text-xs font-medium text-amber-200 shadow-xl"
     >
       <WifiOff className="h-3.5 w-3.5 text-amber-400" />
-      <span>Cevrimdisi — Baglanti bekleniyor</span>
+      <span>Çevrimdışı — Bağlantı bekleniyor</span>
     </div>
   );
 };
@@ -67,14 +67,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'f
         ) : (
           <Download className="h-4 w-4 shrink-0" />
         )}
-        <span>{isInstallable ? 'Uygulamayi Bilgisayara Kur' : 'Masaustu Uygulamasi Olarak Kur'}</span>
+        <span>{isInstallable ? 'Uygulamayı Bilgisayara Kur' : 'Masaüstü Uygulaması Olarak Kur'}</span>
       </button>
 
       {showGuide && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Masaustu Uygulamasi Kurulumu"
+          aria-label="Masaüstü Uygulaması Kurulumu"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
           <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#0b0f1a] p-6 shadow-2xl">
@@ -94,27 +94,27 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'f
 
             {isIOS ? (
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                1. Safari alt arac cubugunda <strong>Paylas</strong> simgesine dokunun.
+                1. Safari alt araç çubuğunda <strong>Paylaş</strong> simgesine dokunun.
                 <br />
-                2. <strong>Ana Ekrana Ekle</strong> secenegine dokunun.
+                2. <strong>Ana Ekrana Ekle</strong> seçeneğine dokunun.
               </p>
             ) : (
               <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-300">
                 <p>
-                  Bu uygulamayi Windows bilgisayariniza tarayici penceresi olmadan tek tikla
-                  masaüstü uygulamasi olarak kurabilirsiniz:
+                  Bu uygulamayı Windows bilgisayarınıza tarayıcı penceresi olmadan tek tıkla
+                  masaüstü uygulaması olarak kurabilirsiniz:
                 </p>
                 <ol className="list-decimal space-y-1.5 pl-5 text-xs text-slate-300">
                   <li>
-                    Chrome veya Edge adres cubugunun sag tarafindaki{' '}
-                    <strong>Uygulamayi Yukle (bilgisayar + ok)</strong> simgesine tiklayin.
+                    Chrome veya Edge adres çubuğunun sağ tarafındaki{' '}
+                    <strong>Uygulamayı Yükle (bilgisayar + ok)</strong> simgesine tıklayın.
                   </li>
                   <li>
-                    Simge gorunmuyorsa sag ust menuden (⋮) <strong>Yayinla, kaydet ve paylas</strong>{' '}
-                    → <strong>Sayfayi uygulama olarak yukle</strong> adimini secin.
+                    Simge görünmüyorsa sağ üst menüden (⋮) <strong>Yayınla, kaydet ve paylaş</strong>{' '}
+                    → <strong>Sayfayı uygulama olarak yükle</strong> adımını seçin.
                   </li>
                   <li>
-                    Masaustunuze ve Baslat menusune <strong>ALCATRAZ ZONE</strong> ikonu eklenecektir.
+                    Masaüstünüze ve Başlat menüsüne <strong>ALCATRAZ ZONE</strong> ikonu eklenecektir.
                   </li>
                 </ol>
               </div>
@@ -125,7 +125,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'f
               onClick={() => setShowGuide(false)}
               className="mt-5 w-full rounded-lg bg-[#9333EA] py-2 text-xs font-semibold text-white hover:bg-[#7e22ce]"
             >
-              Anladim
+              Anladım
             </button>
           </div>
         </div>

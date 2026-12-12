@@ -1,0 +1,46 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src blob: 'self'; style-src 'self'; script-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.livekit.cloud wss://*.livekit.cloud"><title>ALCATRAZ ZONE</title><link rel="stylesheet" href="style.css"><body>
+<header class="title"><b>AZ</b> ALCATRAZ ZONE <small>Windows</small></header>
+<section id="cloud-auth" class="cloud-login pad" hidden>
+  <img class="login-logo" src="emblem.png" alt="ALCATRAZ ZONE">
+  <form id="cloud-login">
+    <label>Kullanıcı Adı<input name="username" autocomplete="username" required minlength="3" maxlength="24"></label>
+    <label>Şifre<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+    <label>Oda Kodu<input name="roomCode" type="password" required inputmode="numeric" maxlength="32"></label>
+    <div><button class="accent" value="login">Giriş yap</button><button value="register">Hesap oluştur</button></div>
+    <p id="cloud-auth-status" role="status"></p>
+  </form>
+</section>
+<main hidden>
+<aside class="left"><div class="brand"><img src="emblem.png" alt="ALCATRAZ ZONE"></div>
+<nav><button data-view="chat" class="active">◇　Genel sohbet</button><button data-view="voice">◉　Sesli oda</button><button data-view="dm">✉　Özel mesajlar</button><button data-view="settings">⚙　Ayarlar</button></nav>
+<div class="profile"><span class="avatar">A</span><div><b id="displayName">Anıl</b><small>Çevrimiçi</small></div></div></aside>
+<section class="center">
+<h1 id="heading"><span aria-hidden="true">◇</span> Genel sohbet</h1>
+<section id="chat" class="view"><p id="cloud-status" role="status"></p><div id="messages" role="log" aria-label="Mesaj geçmişi"></div><form id="composer"><button type="button" id="emoji" aria-label="Emoji ekle">☺</button><input id="message" placeholder="Mesaj yaz…" aria-label="Mesaj" maxlength="2000" required><button class="accent send" aria-label="Mesajı gönder" title="Mesajı gönder">➤</button></form></section>
+<section class="view pad" id="voice" hidden><h2>Mikrofon testi</h2><p>Giriş seviyeni bu cihazda ölç.</p><label><input id="noise" type="checkbox" checked> Gürültü azaltma</label><label><input id="echo" type="checkbox" checked> Yankı engelleme</label><label>Mikrofon <select id="inputDevice"><option value="">Varsayılan</option></select></label><button type="button" class="accent" id="mic">Testi başlat</button><meter id="meter" min="0" max="1" value="0" aria-label="Mikrofon giriş seviyesi"></meter><p id="micStatus" role="status"></p></section>
+<section class="view pad" id="dm" hidden><div id="cloud-people"></div></section>
+<section class="view pad" id="settings" hidden><h2>Ses ayarları</h2>
+<label>Ses çıkışı <select id="cloud-output"><option value="">Varsayılan</option></select></label>
+<label><input id="cloud-agc" type="checkbox" checked> Otomatik giriş seviyesi</label>
+<label><input id="cloud-ptt" type="checkbox"> Bas konuş (pencere odaktayken)</label>
+<label>Bas konuş tuşu <select id="cloud-ptt-key"><option>KeyV</option><option>KeyB</option><option>KeyT</option><option>CapsLock</option></select></label>
+<section id="cloud-owner" hidden><h2>Üye yönetimi</h2><div id="cloud-admin-members"></div></section>
+<button id="cloud-logout" type="button">Oturumu kapat</button>
+<label><input id="motion" type="checkbox" checked> Arayüz animasyonları</label></section>
+</section>
+<aside class="right" aria-label="Takım ve ses">
+  <h2><span class="signal" aria-hidden="true">◉</span> Sesli oda <small id="cloud-voice-count">0 / 10</small></h2>
+  <div class="room">
+    <div class="slots" id="cloud-speakers"></div>
+    <p id="cloud-voice-status" role="status">Bağlantı yok</p>
+  </div>
+  <section class="members">
+    <h2>Takım üyeleri</h2>
+    <div id="cloud-members"></div><div class="member"><span class="avatar">A</span><div><b id="sideName">Anıl</b><small>Çevrimiçi</small></div></div>
+  </section>
+  <div class="voice-actions"><button id="cloud-join" class="accent" type="button">Sesli odaya katıl</button><button id="cloud-mute" type="button" aria-pressed="false">Mikrofonu kapat</button><button id="cloud-deafen" type="button" aria-pressed="false">Sesi kapat</button><button type="button" class="accent" data-view="voice">Mikrofonu test et</button></div>
+</aside>
+</main><script src="app.js"></script><script src="cloud-config.js"></script><script src="cloud-bundle.js"></script></body></html>
+
+
+

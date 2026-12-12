@@ -73,7 +73,7 @@ export default function App() {
     squadName: 'ALCATRAZ ZONE',
     tagline: 'YOUR TEAM. YOUR ZONE. YOUR RULES.',
     rules: '',
-    maxMembers: 5,
+    maxMembers: 10,
   });
   const [channels, setChannels] = useState<Channel[]>([]);
   const [users, setUsers] = useState<SquadUser[]>([]);
@@ -148,7 +148,7 @@ export default function App() {
     }
   }, []);
 
-  // Initialize VoiceEngine once
+  // Initialize VoiceEngine önce
   useEffect(() => {
     const engine = new VoiceEngine(audioPrefsRef.current, {
       onSignal: (targetUserId, signalType, payload) => {
@@ -336,12 +336,12 @@ export default function App() {
           }
 
           if (type === 'voice:error') {
-            showToast(String(msg.error || 'Ses odasi hatasi.'));
+            showToast(String(msg.error || 'Ses odası hatası.'));
             return;
           }
 
           if (type === 'session:revoked') {
-            showToast(String(msg.reason || 'Oturumunuz sonlandirildi.'));
+            showToast(String(msg.reason || 'Oturumunuz sonlandırıldı.'));
             voiceEngineRef.current?.leaveRoom();
             setActiveVoiceRoomId(null);
             setCurrentUser(null);
@@ -465,7 +465,7 @@ export default function App() {
         voiceEngineRef.current.syncParticipants(peersInRoom);
         if (audioPrefs.notifySounds) playVoiceJoinCue();
       } catch {
-        showToast('Mikrofon izni alinamadi. Lutfen tarayici veya Windows mikrofon iznini acin.');
+        showToast('Mikrofon izni alınamadı. Lütfen tarayıcı veya Windows mikrofon iznini açın.');
       }
     },
     [currentUser, activeVoiceRoomId, muted, deafened, sendWs, voiceParticipants, audioPrefs.notifySounds, showToast]

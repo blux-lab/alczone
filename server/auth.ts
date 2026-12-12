@@ -173,14 +173,14 @@ export function verifyCsrfForMutations(req: Request, res: Response, next: NextFu
       // fall through to 403
     }
   }
-  res.status(403).json({ error: 'Gecersiz istek kaynagi (CSRF dogrulamasi basarisiz).' });
+  res.status(403).json({ error: 'Geçersiz istek kaynağı (CSRF doğrulaması başarısız).' });
 }
 
 export function requireAuth(req: AuthedRequest, res: Response, next: NextFunction): void {
   const token = extractTokenFromRequest(req);
   const user = authenticateSessionToken(token);
   if (!user) {
-    res.status(401).json({ error: 'Oturum gecersiz veya suresi dolmus.' });
+    res.status(401).json({ error: 'Oturum geçersiz veya süresi dolmuş.' });
     return;
   }
   req.user = user;
@@ -189,7 +189,7 @@ export function requireAuth(req: AuthedRequest, res: Response, next: NextFunctio
 
 export function requireAdmin(req: AuthedRequest, res: Response, next: NextFunction): void {
   if (!req.user || req.user.role !== 'admin') {
-    res.status(403).json({ error: 'Bu islem icin yonetici yetkisi gereklidir.' });
+    res.status(403).json({ error: 'Bu işlem için yönetici yetkisi gereklidir.' });
     return;
   }
   next();

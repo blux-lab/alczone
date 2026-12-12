@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyRound, Lock, ShieldCheck, UserPlus } from 'lucide-react';
+import { Lock, ShieldCheck, UserPlus } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import type { AuthBootstrapState, SquadUser } from '../types/app';
 import { ALCATRAZ_EMBLEM_URL } from './Avatar';
@@ -20,7 +20,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
   const [username, setUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
-  const [inviteCode, setInviteCode] = useState('');
+  const [roomCode, setRoomCode] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -37,6 +37,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
           username,
           displayName: displayName || username,
           password,
+          roomCode,
           avatarUrl,
         });
         onAuthenticated(res.user);
@@ -45,23 +46,24 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
 
       if (mode === 'invite') {
         const res = await api.registerInvite({
-          inviteCode,
+          inviteCode: "",
           username,
           displayName: displayName || username,
           password,
+          roomCode,
           avatarUrl,
         });
         onAuthenticated(res.user);
         return;
       }
 
-      const res = await api.login({ username, password });
+      const res = await api.login({ username, password, roomCode });
       onAuthenticated(res.user);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
-        setError('Baglanti sirasinda bir hata olustu.');
+        setError('Bağlantı sırasında bir hata oluştu.');
       }
     } finally {
       setLoading(false);
@@ -96,16 +98,16 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
               {bootstrap.tagline}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Yalnizca davetli ozel takim uyeleri icin sifreli oturum, anlik mesajlasma ve dusuk
-              gecikmeli WebRTC sesli iletisim merkezi.
+              Özel takım üyeleri için şifreli oturum, anlık mesajlaşma ve düşük
+              gecikmeli WebRTC sesli iletişim merkezi.
             </p>
           </div>
 
           <div className="mt-6 space-y-3 border-t border-slate-800/80 pt-4 text-xs text-slate-400">
             <div className="flex items-center justify-between">
-              <span>Takim Kontenjani</span>
+              <span>Takım Kontenjanı</span>
               <span className="font-mono font-semibold text-slate-200 tabular-nums">
-                {bootstrap.memberCount} / {bootstrap.maxMembers} Uye
+                {bootstrap.memberCount} / {bootstrap.maxMembers} Üye
               </span>
             </div>
             <PWAInstallButton variant="full" />
@@ -118,14 +120,13 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
             <div className="mb-6">
               <div className="flex items-center gap-2 text-xs font-medium text-purple-400">
                 <ShieldCheck className="h-4 w-4" />
-                <span>Ilk Kurulum</span>
+                <span>İlk Kurulum</span>
               </div>
               <h2 className="mt-1.5 font-display text-xl font-semibold text-white">
-                Kurucu Yonetici Hesabi Olustur
+                Kurucu Yönetici Hesabı Oluştur
               </h2>
               <p className="mt-1 text-sm text-slate-400">
-                Bu hesap takimin tek kurucu yoneticisi olacak ve diger 4 uye icin davet kodu
-                uretebilecektir.
+                Kurulum kodunu yalnızca ilk yönetici hesabını oluştururken kullan.
               </p>
             </div>
           ) : (
@@ -144,7 +145,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
                   }`}
                 >
                   <Lock className="h-3.5 w-3.5" />
-                  <span>Giris Yap</span>
+                  <span>Giriş Yap</span>
                 </button>
                 <button
                   type="button"
@@ -159,19 +160,18 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
                   }`}
                 >
                   <UserPlus className="h-3.5 w-3.5" />
-                  <span>Davet Kodu ile Katil</span>
+                  <span>Hesap oluştur</span>
                 </button>
               </div>
               <h2 className="mt-4 font-display text-xl font-semibold text-white">
-                {mode === 'login' ? 'Takim Oturumu Ac' : 'Davet ile Takima Katil'}
+                {mode === 'login' ? 'Takım Oturumu Aç' : 'Takıma katıl'}
               </h2>
             </div>
           )}
 
           {bootstrap.hasAdmin && mode === 'invite' && isSquadFull && (
             <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
-              Takim su anda maksimum 5 uye kapasitesine ulasmistir. Yeni uye kaydi yonetici bir slot
-              acana kadar kapalidir.
+              Takımda 10 üye var. Yönetici yer açtığında kaydolabilirsin.
             </div>
           )}
 
@@ -185,29 +185,11 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {bootstrap.hasAdmin && mode === 'invite' && (
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Davet Kodu
-                </label>
-                <div className="relative">
-                  <KeyRound className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                  <input
-                    type="text"
-                    required
-                    value={inviteCode}
-                    onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                    placeholder="AZ-XXXX-XXXX"
-                    className="w-full rounded-lg border border-slate-800 bg-[#070911] py-2.5 pr-3 pl-9 font-mono text-sm text-white uppercase placeholder:text-slate-600 focus:border-purple-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-            )}
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Kullanici Adi
+                  Kullanıcı Adı
                 </label>
                 <input
                   type="text"
@@ -224,14 +206,14 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
               {(!bootstrap.hasAdmin || mode === 'invite') && (
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                    Gorunen Ad
+                    Görünen Ad
                   </label>
                   <input
                     type="text"
                     maxLength={32}
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Takim Içi Adin"
+                    placeholder="Takımdaki adın"
                     className="w-full rounded-lg border border-slate-800 bg-[#070911] px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-purple-500 focus:outline-none"
                   />
                 </div>
@@ -239,7 +221,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">Sifre</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">Şifre</label>
               <input
                 type="password"
                 required
@@ -251,6 +233,12 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
                 className="w-full rounded-lg border border-slate-800 bg-[#070911] px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-purple-500 focus:outline-none"
               />
             </div>
+            <label className="block text-sm text-slate-300">
+              {bootstrap.hasAdmin ? 'Oda Kodu' : 'Kurucu kurulum kodu'}
+              <input type="password" required autoComplete="off" value={roomCode}
+                onChange={e => setRoomCode(e.target.value)}
+                className="mt-1 block w-full rounded-lg border border-slate-800 bg-[#070911] px-3 py-2.5 text-white" />
+            </label>
 
             {(!bootstrap.hasAdmin || mode === 'invite') && (
               <div>
@@ -269,14 +257,14 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
                           : 'border-slate-800 bg-[#070911] text-slate-400 hover:text-slate-200'
                       }`}
                     >
-                      {preset ? 'AZ Amblemi' : 'Bas Harf'}
+                      {preset ? 'AZ Amblemi' : 'Baş harf'}
                     </button>
                   ))}
                   <input
                     type="url"
                     value={avatarUrl.startsWith('https://') ? avatarUrl : ''}
                     onChange={(e) => setAvatarUrl(e.target.value)}
-                    placeholder="veya https:// gorsel baglantisi"
+                    placeholder="veya https:// görsel bağlantısı"
                     className="min-w-0 flex-1 rounded-lg border border-slate-800 bg-[#070911] px-3 py-2 text-xs text-white placeholder:text-slate-600 focus:border-purple-500 focus:outline-none"
                   />
                 </div>
@@ -289,12 +277,12 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({ bootstrap, onAuthenticat
               className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading
-                ? 'Isleniyor...'
+                ? 'İşleniyor...'
                 : !bootstrap.hasAdmin
-                  ? 'Kurucu Hesabi Olustur ve Baslat'
+                  ? 'Kurucu Hesabı Oluştur ve Başlat'
                   : mode === 'invite'
-                    ? 'Daveti Onayla ve Katil'
-                    : 'ALCATRAZ ZONE Giris Yap'}
+                    ? 'Hesap oluştur'
+                    : 'Giriş yap'}
             </button>
           </form>
         </div>
