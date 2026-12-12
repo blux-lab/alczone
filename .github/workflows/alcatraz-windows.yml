@@ -1,7 +1,7 @@
 name: ALCATRAZ Windows
 on:
   push:
-    branches: [codex/zone-room-access]
+    branches: [main, codex/zone-room-access]
     paths: ['desktop/**', '.github/workflows/alcatraz-windows.yml']
   workflow_dispatch:
 permissions:

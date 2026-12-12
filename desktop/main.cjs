@@ -51,6 +51,7 @@ else app.whenReady().then(() => {
   const window = new BrowserWindow({
     title: 'ALCATRAZ ZONE',
     autoHideMenuBar: true,
+    icon: join(__dirname, 'icon.ico'),
     width: 1440,
     height: 900,
     minWidth: 850,

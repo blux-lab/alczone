@@ -58,3 +58,5 @@ nav button.active::after{content:"";position:absolute;inset:0 auto 0 0;width:3px
 body:not(.cloud-ready) #cloud-logout, body:not(.cloud-ready) #cloud-join, body:not(.cloud-ready) #cloud-mute, body:not(.cloud-ready) #cloud-deafen{display:none}
 .cloud-ready .right .member,.cloud-ready #profile,.cloud-ready .login,.cloud-ready .preview-label{display:none}
 .cloud-member small{display:block;margin-left:1.3em;color:#aca3be}.cloud-member .online{color:#45e59d}.cloud-member .offline{color:#786c8c}
+
+.brand {padding:0;background:#070814}.brand img,.login-logo{display:block;width:100%;object-fit:contain;max-height:26vh}.cloud-login{margin:2vh auto;max-height:96vh;overflow:auto}.brand::before{display:none}

@@ -228,7 +228,7 @@ function start() {
           })
         });
       } catch {
-        throw new Error('Tarayıcı Supabase sunucusuna bağlanamadı. Dosyayı indirip Chrome’da doğrudan aç ve tekrar dene.');
+        throw new Error('Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.');
       }
       const data = await response.json().catch(() => null);
       if (!response.ok || !data?.session) {

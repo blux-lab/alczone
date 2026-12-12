@@ -4,7 +4,7 @@
   "private": true,
   "main": "main.cjs",
   "scripts": {
-    "build:client": "esbuild cloud-src.js --bundle --platform=browser --format=iife --outfile=cloud-bundle.js",
+    "build:client": "node prepare.cjs && esbuild cloud-src.js --bundle --platform=browser --format=iife --outfile=cloud-bundle.js",
     "start": "npm run build:client && electron .",
     "build:win": "npm run build:client && electron-builder --win nsis --publish never"
   },
@@ -29,11 +29,14 @@
       "cloud-config.js",
       "cloud-bundle.js",
       "package.json",
-      "!node_modules/**/*"
+      "!node_modules/**/*",
+      "emblem.png",
+      "icon.ico"
     ],
     "win": {
       "target": "nsis",
-      "signAndEditExecutable": false
+      "signAndEditExecutable": true,
+      "icon": "icon.ico"
     }
   }
 }
