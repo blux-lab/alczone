@@ -169,7 +169,7 @@ async function startServer(): Promise<void> {
     });
   });
 
-  // First-run Founder Admin bootstrap (atomically locks once first admin exists)
+  // First-run Founder Admin bootstrap (atomically locks önce first admin exists)
   app.post('/api/auth/setup-admin', requireRoomCode, (req, res) => {
     try {
       const { username, displayName, password, avatarUrl } = req.body ?? {};
@@ -178,15 +178,15 @@ async function startServer(): Promise<void> {
       const rawPassword = typeof password === 'string' ? password : '';
 
       if (!USERNAME_REGEX.test(cleanUser)) {
-        res.status(400).json({ error: 'Kullanici adi 3-24 karakter arasinda ve harf/rakam/._- icermelidir.' });
+        res.status(400).json({ error: 'Kullanıcı adı 3-24 karakter arasında ve harf/rakam/._- içermelidir.' });
         return;
       }
       if (cleanDisplay.length < 2 || cleanDisplay.length > 32) {
-        res.status(400).json({ error: 'Gorunen ad 2-32 karakter arasinda olmalidir.' });
+        res.status(400).json({ error: 'Görünen ad 2-32 karakter arasında olmalıdır.' });
         return;
       }
       if (rawPassword.length < 6 || rawPassword.length > 128) {
-        res.status(400).json({ error: 'Sifre en az 6 karakter olmalidir.' });
+        res.status(400).json({ error: 'Şifre en az 6 karakter olmalıdır.' });
         return;
       }
 
@@ -204,14 +204,14 @@ async function startServer(): Promise<void> {
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (msg === 'ADMIN_ALREADY_EXISTS') {
-        res.status(409).json({ error: 'Kurucu yonetici hesabi zaten olusturulmus.' });
+        res.status(409).json({ error: 'Kurucu yönetici hesabı zaten oluşturulmuş.' });
         return;
       }
       if (msg === 'SQUAD_FULL') {
-        res.status(403).json({ error: 'Takim kontenjani dolu (maksimum 10 uye).' });
+        res.status(403).json({ error: 'Takım kontenjanı dolu (maksimum 10 üye).' });
         return;
       }
-      res.status(500).json({ error: 'Kurucu hesabi olusturulurken hata olustu.' });
+      res.status(500).json({ error: 'Kurucu hesabı oluşturulurken hata oluştu.' });
     }
   });
 
@@ -221,17 +221,17 @@ async function startServer(): Promise<void> {
     const cleanUser = typeof username === 'string' ? username.trim() : '';
     const rawPassword = typeof password === 'string' ? password : '';
     if (!cleanUser || !rawPassword) {
-      res.status(400).json({ error: 'Kullanici adi ve sifre gereklidir.' });
+      res.status(400).json({ error: 'Kullanıcı adı ve şifre gereklidir.' });
       return;
     }
 
     const found = getUserByUsername(cleanUser);
     if (!found || !verifyPassword(rawPassword, found.passwordHash)) {
-      res.status(401).json({ error: 'Kullanici adi veya sifre hatali.' });
+      res.status(401).json({ error: 'Kullanıcı adı veya şifre hatalı.' });
       return;
     }
     if (found.status !== 'active') {
-      res.status(403).json({ error: 'Hesabiniz yonetici tarafindan devre disi birakildi.' });
+      res.status(403).json({ error: 'Hesabınız yönetici tarafından devre dışı bırakıldı.' });
       return;
     }
 
@@ -251,15 +251,15 @@ async function startServer(): Promise<void> {
 
 
       if (!USERNAME_REGEX.test(cleanUser)) {
-        res.status(400).json({ error: 'Kullanici adi 3-24 karakter arasinda ve harf/rakam/._- icermelidir.' });
+        res.status(400).json({ error: 'Kullanıcı adı 3-24 karakter arasında ve harf/rakam/._- içermelidir.' });
         return;
       }
       if (cleanDisplay.length < 2 || cleanDisplay.length > 32) {
-        res.status(400).json({ error: 'Gorunen ad 2-32 karakter arasinda olmalidir.' });
+        res.status(400).json({ error: 'Görünen ad 2-32 karakter arasında olmalıdır.' });
         return;
       }
       if (rawPassword.length < 6 || rawPassword.length > 128) {
-        res.status(400).json({ error: 'Sifre en az 6 karakter olmalidir.' });
+        res.status(400).json({ error: 'Şifre en az 6 karakter olmalıdır.' });
         return;
       }
 
@@ -279,26 +279,26 @@ async function startServer(): Promise<void> {
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (msg === 'SQUAD_FULL') {
-        res.status(403).json({ error: 'Takim kontenjani dolu (maksimum 10 uye).' });
+        res.status(403).json({ error: 'Takım kontenjanı dolu (maksimum 10 üye).' });
         return;
       }
       if (msg === 'INVITE_INVALID') {
-        res.status(404).json({ error: 'Gecersiz davet kodu.' });
+        res.status(404).json({ error: 'Geçersiz davet kodu.' });
         return;
       }
       if (msg === 'INVITE_USED') {
-        res.status(409).json({ error: 'Bu davet kodu daha once kullanilmis.' });
+        res.status(409).json({ error: 'Bu davet kodu daha önce kullanılmış.' });
         return;
       }
       if (msg === 'INVITE_EXPIRED') {
-        res.status(410).json({ error: 'Davet kodunun suresi dolmus.' });
+        res.status(410).json({ error: 'Davet kodunun süresi dolmuş.' });
         return;
       }
       if (msg === 'USERNAME_TAKEN') {
-        res.status(409).json({ error: 'Bu kullanici adi zaten kullaniliyor.' });
+        res.status(409).json({ error: 'Bu kullanıcı adı zaten kullanılıyor.' });
         return;
       }
-      res.status(500).json({ error: 'Kayit sirasinda beklenmeyen bir hata olustu.' });
+      res.status(500).json({ error: 'Kayıt sırasında beklenmeyen bir hata oluştu.' });
     }
   });
 
@@ -334,7 +334,7 @@ async function startServer(): Promise<void> {
     const { displayName, avatarUrl } = req.body ?? {};
     const cleanDisplay = typeof displayName === 'string' ? displayName.trim() : '';
     if (cleanDisplay.length < 2 || cleanDisplay.length > 32) {
-      res.status(400).json({ error: 'Gorunen ad 2-32 karakter arasinda olmalidir.' });
+      res.status(400).json({ error: 'Görünen ad 2-32 karakter arasında olmalıdır.' });
       return;
     }
     const safeAvatar =
@@ -342,7 +342,7 @@ async function startServer(): Promise<void> {
 
     const updated = updateUserProfile(req.user!.id, cleanDisplay, safeAvatar);
     if (!updated) {
-      res.status(404).json({ error: 'Kullanici bulunamadi.' });
+      res.status(404).json({ error: 'Kullanıcı bulunamadı.' });
       return;
     }
     const vp = voiceParticipants.get(req.user!.id);
@@ -361,7 +361,7 @@ async function startServer(): Promise<void> {
     const dmUsers = parseDmParticipants(channelId);
     if (dmUsers) {
       if (!dmUsers.includes(req.user!.id)) {
-        res.status(403).json({ error: 'Bu ozel mesaj kanalina erisim yetkiniz yok.' });
+        res.status(403).json({ error: 'Bu özel mesaj kanalına erişim yetkiniz yok.' });
         return;
       }
       const canonical = canonicalDmChannelId(dmUsers[0], dmUsers[1]);
@@ -371,7 +371,7 @@ async function startServer(): Promise<void> {
 
     const ch = getChannelById(channelId);
     if (!ch || ch.type !== 'text') {
-      res.status(404).json({ error: 'Metin kanali bulunamadi.' });
+      res.status(404).json({ error: 'Metin kanalı bulunamadı.' });
       return;
     }
     res.json({ messages: listMessagesForChannel(channelId) });
@@ -382,20 +382,20 @@ async function startServer(): Promise<void> {
     const rawChannelId = String(req.params.channelId);
     const content = typeof req.body?.content === 'string' ? req.body.content.trim() : '';
     if (!content || content.length > 2000) {
-      res.status(400).json({ error: 'Mesaj 1-2000 karakter arasinda olmalidir.' });
+      res.status(400).json({ error: 'Mesaj 1-2000 karakter arasında olmalıdır.' });
       return;
     }
 
     const dmUsers = parseDmParticipants(rawChannelId);
     if (dmUsers) {
       if (!dmUsers.includes(req.user!.id)) {
-        res.status(403).json({ error: 'Bu ozel mesaj kanalina mesaj gonderemezsiniz.' });
+        res.status(403).json({ error: 'Bu özel mesaj kanalına mesaj gönderemezsiniz.' });
         return;
       }
       const targetId = dmUsers[0] === req.user!.id ? dmUsers[1] : dmUsers[0];
       const targetUser = getUserById(targetId);
       if (!targetUser || targetUser.status !== 'active') {
-        res.status(404).json({ error: 'Alici uye aktif degil.' });
+        res.status(404).json({ error: 'Alıcı üye aktif değil.' });
         return;
       }
       const canonical = canonicalDmChannelId(dmUsers[0], dmUsers[1]);
@@ -413,7 +413,7 @@ async function startServer(): Promise<void> {
 
     const ch = getChannelById(rawChannelId);
     if (!ch || ch.type !== 'text') {
-      res.status(404).json({ error: 'Metin kanali bulunamadi.' });
+      res.status(404).json({ error: 'Metin kanalı bulunamadı.' });
       return;
     }
 
@@ -433,20 +433,20 @@ async function startServer(): Promise<void> {
     const messageId = String(req.params.messageId);
     const emoji = typeof req.body?.emoji === 'string' ? req.body.emoji.trim() : '';
     if (!emoji || emoji.length > 16) {
-      res.status(400).json({ error: 'Gecersiz emoji.' });
+      res.status(400).json({ error: 'Geçersiz emoji.' });
       return;
     }
 
     const result = toggleReaction(messageId, emoji, req.user!.id);
     if (!result) {
-      res.status(404).json({ error: 'Mesaj bulunamadi.' });
+      res.status(404).json({ error: 'Mesaj bulunamadı.' });
       return;
     }
 
     const dmUsers = parseDmParticipants(result.channelId);
     if (dmUsers) {
       if (!dmUsers.includes(req.user!.id)) {
-        res.status(403).json({ error: 'Yetkisiz islem.' });
+        res.status(403).json({ error: 'Yetkisiz işlem.' });
         return;
       }
       broadcastToUsers(dmUsers, {
@@ -475,7 +475,7 @@ async function startServer(): Promise<void> {
   // Admin: generate single-use invite (blocks if squad already at 10 members)
   app.post('/api/admin/invites', requireAuth, requireAdmin, (req: AuthedRequest, res) => {
     if (getMemberCount() >= MAX_SQUAD_MEMBERS) {
-      res.status(403).json({ error: 'Takim zaten maksimum 10 uyeye ulasmis durumda.' });
+      res.status(403).json({ error: 'Takım zaten maksimum 10 üyeye ulaşmış durumda.' });
       return;
     }
     const invite = createInvite(generateInviteCode(), req.user!.id, 72);
@@ -486,7 +486,7 @@ async function startServer(): Promise<void> {
   app.delete('/api/admin/invites/:code', requireAuth, requireAdmin, (req, res) => {
     const ok = deleteInvite(String(req.params.code));
     if (!ok) {
-      res.status(404).json({ error: 'Kullanilmamis davet kodu bulunamadi.' });
+      res.status(404).json({ error: 'Kullanılmamış davet kodu bulunamadı.' });
       return;
     }
     res.json({ ok: true });
@@ -497,16 +497,16 @@ async function startServer(): Promise<void> {
     const userId = String(req.params.userId);
     const status = req.body?.status === 'disabled' ? 'disabled' : req.body?.status === 'active' ? 'active' : null;
     if (!status) {
-      res.status(400).json({ error: 'Gecersiz durum degeri.' });
+      res.status(400).json({ error: 'Geçersiz durum değeri.' });
       return;
     }
     const ok = setUserStatus(userId, status);
     if (!ok) {
-      res.status(400).json({ error: 'Kullanici guncellenemedi (yonetici devre disi birakilamaz).' });
+      res.status(400).json({ error: 'Kullanıcı güncellenemedi (yönetici devre dışı bırakılamaz).' });
       return;
     }
     if (status === 'disabled') {
-      disconnectUserSockets(userId, 'Hesabiniz yonetici tarafindan devre disi birakildi.');
+      disconnectUserSockets(userId, 'Hesabınız yönetici tarafından devre dışı bırakıldı.');
     }
     broadcastAll({ type: 'workspace:updated' });
     res.json({ ok: true });
@@ -517,10 +517,10 @@ async function startServer(): Promise<void> {
     const userId = String(req.params.userId);
     const ok = removeMember(userId);
     if (!ok) {
-      res.status(400).json({ error: 'Uye silinemedi (kurucu yonetici silinemez).' });
+      res.status(400).json({ error: 'Üye silinemedi (kurucu yönetici silinemez).' });
       return;
     }
-    disconnectUserSockets(userId, 'Takimdan cikarildiniz.');
+    disconnectUserSockets(userId, 'Takımdan çıkarıldınız.');
     broadcastAll({ type: 'workspace:updated' });
     res.json({ ok: true });
   });
@@ -532,11 +532,11 @@ async function startServer(): Promise<void> {
     const rules = typeof req.body?.rules === 'string' ? req.body.rules.trim() : '';
 
     if (squadName.length < 2 || squadName.length > 40) {
-      res.status(400).json({ error: 'Takim adi 2-40 karakter arasinda olmalidir.' });
+      res.status(400).json({ error: 'Takım adı 2-40 karakter arasında olmalıdır.' });
       return;
     }
     if (tagline.length > 100 || rules.length > 500) {
-      res.status(400).json({ error: 'Slogan veya kurallar metni cok uzun.' });
+      res.status(400).json({ error: 'Slogan veya kurallar metni çok uzun.' });
       return;
     }
 
@@ -630,7 +630,7 @@ async function startServer(): Promise<void> {
       // Re-verify active user status on control messages
       const latestUser = getUserById(user.id);
       if (!latestUser || latestUser.status !== 'active') {
-        disconnectUserSockets(user.id, 'Hesap devre disi.');
+        disconnectUserSockets(user.id, 'Hesap devre dışı.');
         return;
       }
 
@@ -652,7 +652,7 @@ async function startServer(): Promise<void> {
           (p) => p.roomId === roomId && p.userId !== user.id
         );
         if (membersInRoom.length >= MAX_SQUAD_MEMBERS) {
-          sendJson(ws, { type: 'voice:error', error: 'Ses odasi maksimum 10 kisi kapasitesine ulasti.' });
+          sendJson(ws, { type: 'voice:error', error: 'Ses odası maksimum 10 kişi kapasitesine ulaştı.' });
           return;
         }
 

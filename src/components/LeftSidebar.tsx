@@ -79,7 +79,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
               {squad.squadName}
             </div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
-              <span>Ozel Takim</span>
+              <span>Özel Takım</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">
                 {users.length}/{squad.maxMembers}
@@ -93,7 +93,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
           {/* Text Channels */}
           <div>
             <div className="mb-1.5 px-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-              Metin Kanallari
+              Metin Kanalları
             </div>
             <div className="space-y-0.5">
               {textChannels.map((ch) => {
@@ -161,12 +161,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
           {/* Direct Messages */}
           <div>
             <div className="mb-1.5 px-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-              Ozel Mesajlar
+              Özel Mesajlar
             </div>
             <div className="space-y-0.5">
               {dmPeers.length === 0 ? (
                 <div className="px-2.5 py-2 text-xs text-slate-500">
-                  Henuz baska aktif uye yok.
+                  Henüz başka aktif üye yok.
                 </div>
               ) : (
                 dmPeers.map((member) => {
@@ -225,7 +225,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/10 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-purple-200 transition-colors hover:bg-purple-500/20"
               >
                 <Shield className="h-3.5 w-3.5" />
-                <span>Yonetici</span>
+                <span>Yönetici</span>
               </button>
             )}
           </div>
@@ -236,7 +236,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
           <button
             type="button"
             onClick={onTogglePresence}
-            title="Durumu degistir (Cevrimici / Bosta)"
+            title="Durumu değiştir (Çevrimiçi / Boşta)"
             className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg p-1 text-left transition-colors hover:bg-slate-800/40"
           >
             <Avatar
@@ -250,7 +250,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
                 {currentUser.displayName}
               </div>
               <div className="truncate text-[11px] text-slate-400">
-                {currentUser.presence === 'idle' ? 'Bosta' : 'Cevrimici'}
+                {currentUser.presence === 'idle' ? 'Boşta' : 'Çevrimiçi'}
               </div>
             </div>
           </button>
@@ -259,8 +259,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
             <button
               type="button"
               onClick={onToggleMute}
-              title={muted ? 'Mikrofonu Ac' : 'Mikrofonu Kapat'}
-              aria-label={muted ? 'Mikrofonu Ac' : 'Mikrofonu Kapat'}
+              title={muted ? 'Mikrofonu Aç' : 'Mikrofonu Kapat'}
+              aria-label={muted ? 'Mikrofonu Aç' : 'Mikrofonu Kapat'}
               className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                 muted
                   ? 'bg-rose-500/20 text-rose-400 hover:bg-rose-500/30'
@@ -272,8 +272,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = React.memo(
             <button
               type="button"
               onClick={onToggleDeafen}
-              title={deafened ? 'Kulakligi Ac' : 'Kulakligi Kapat'}
-              aria-label={deafened ? 'Kulakligi Ac' : 'Kulakligi Kapat'}
+              title={deafened ? 'Kulaklığı Aç' : 'Kulaklığı Kapat'}
+              aria-label={deafened ? 'Kulaklığı Aç' : 'Kulaklığı Kapat'}
               className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                 deafened
                   ? 'bg-rose-500/20 text-rose-400 hover:bg-rose-500/30'

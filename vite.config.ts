@@ -23,7 +23,7 @@ export default defineConfig(() => {
           id: '/',
           name: 'ALCATRAZ ZONE',
           short_name: 'ALCATRAZ',
-          description: 'YOUR TEAM. YOUR ZONE. YOUR RULES. 5 kisilik ozel takim iletisim uygulamasi.',
+          description: 'YOUR TEAM. YOUR ZONE. YOUR RULES. 10 kişilik özel takım iletişim uygulaması.',
           theme_color: '#070911',
           background_color: '#070911',
           display: 'standalone',

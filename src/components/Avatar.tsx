@@ -28,9 +28,9 @@ const PRESENCE_COLOR: Record<PresenceStatus, string> = {
 };
 
 const PRESENCE_LABEL: Record<PresenceStatus, string> = {
-  online: 'Cevrimici',
-  idle: 'Bosta',
-  offline: 'Cevrimdisi',
+  online: 'Çevrimiçi',
+  idle: 'Boşta',
+  offline: 'Çevrimdışı',
 };
 
 function getInitials(name: string): string {
@@ -84,8 +84,8 @@ export const Avatar: React.FC<AvatarProps> = React.memo(
 
         {muted && (
           <span
-            title="Mikrofon Kapali"
-            aria-label="Mikrofon Kapali"
+            title="Mikrofon Kapalı"
+            aria-label="Mikrofon Kapalı"
             className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full border border-[#0b0f1a] bg-rose-600 text-white"
           >
             <MicOff className="h-2.5 w-2.5" />

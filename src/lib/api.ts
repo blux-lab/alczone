@@ -33,7 +33,7 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new ApiError(
-      typeof data.error === 'string' ? data.error : 'Sunucu istegi basarisiz oldu.',
+      typeof data.error === 'string' ? data.error : 'Sunucu isteği başarısız oldu.',
       res.status
     );
   }

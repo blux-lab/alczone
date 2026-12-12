@@ -46,7 +46,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       const res = await api.admin.listInvites();
       setInvites(res.invites);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Davetler yuklenemedi.');
+      setError(err instanceof ApiError ? err.message : 'Davetler yüklenemedi.');
     } finally {
       setLoadingInvites(false);
     }
@@ -62,9 +62,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({
     try {
       const res = await api.admin.createInvite();
       setInvites((prev) => [res.invite, ...prev]);
-      setFeedback(`Yeni davet kodu uretildi: ${res.invite.code}`);
+      setFeedback(`Yeni davet kodu üretildi: ${res.invite.code}`);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Davet olusturulamadi.');
+      setError(err instanceof ApiError ? err.message : 'Davet oluşturulamadı.');
     }
   };
 
@@ -91,7 +91,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       await api.admin.setUserStatus(user.id, nextStatus);
       await onRefreshWorkspace();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Uye durumu degistirilemedi.');
+      setError(err instanceof ApiError ? err.message : 'Üye durumu değiştirilemedi.');
     }
   };
 
@@ -102,7 +102,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       setConfirmRemoveId(null);
       await onRefreshWorkspace();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Uye cikarilamadi.');
+      setError(err instanceof ApiError ? err.message : 'Üye çıkarılamadı.');
     }
   };
 
@@ -114,9 +114,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({
     try {
       await api.admin.updateSquad({ squadName, tagline, rules });
       await onRefreshWorkspace();
-      setFeedback('Takim ayarlari guncellendi.');
+      setFeedback('Takım ayarları güncellendi.');
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Takim ayarlari kaydedilemedi.');
+      setError(err instanceof ApiError ? err.message : 'Takım ayarları kaydedilemedi.');
     } finally {
       setSavingSquad(false);
     }
@@ -128,7 +128,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Yonetici Paneli"
+      aria-label="Yönetici Paneli"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
     >
       <div className="flex h-[min(88vh,720px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0f1a] shadow-2xl">
@@ -138,10 +138,10 @@ export const AdminModal: React.FC<AdminModalProps> = ({
             <Shield className="h-5 w-5 text-purple-400" />
             <div>
               <h2 className="font-display text-lg font-semibold text-white">
-                ALCATRAZ ZONE Yonetici Paneli
+                ALCATRAZ ZONE Yönetici Paneli
               </h2>
               <p className="text-xs text-slate-400">
-                Maksimum {squad.maxMembers} kisilik kontenjan, davetler ve uye guvenlik kontrolu
+                Maksimum {squad.maxMembers} kişilik kontenjan, davetler ve üye guvenlik kontrolu
               </p>
             </div>
           </div>
@@ -174,7 +174,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-sky-400" />
                 <h3 className="font-display text-sm font-semibold text-white">
-                  Kayitli Takim Uyeleri
+                  Kayıtlı Takım Üyeleri
                 </h3>
               </div>
               <span className="font-mono text-xs font-semibold text-slate-300 tabular-nums">
@@ -203,10 +203,10 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         <span className="font-mono text-xs text-slate-400">@{u.username}</span>
                       </div>
                       <div className="text-xs text-slate-400">
-                        <span>{u.role === 'admin' ? 'Kurucu Yonetici' : 'Takim Uyesi'}</span>
+                        <span>{u.role === 'admin' ? 'Kurucu Yönetici' : 'Takım Üyesi'}</span>
                         <span aria-hidden="true"> · </span>
                         <span className={u.status === 'active' ? 'text-emerald-400' : 'text-rose-400'}>
-                          {u.status === 'active' ? 'Aktif' : 'Devre Disi'}
+                          {u.status === 'active' ? 'Aktif' : 'Devre Dışı'}
                         </span>
                       </div>
                     </div>
@@ -226,12 +226,12 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         {u.status === 'active' ? (
                           <>
                             <Ban className="h-3.5 w-3.5" />
-                            <span>Devre Disi Birak</span>
+                            <span>Devre Dışı Bırak</span>
                           </>
                         ) : (
                           <>
                             <UserCheck className="h-3.5 w-3.5" />
-                            <span>Aktiflestir</span>
+                            <span>Aktifleştir</span>
                           </>
                         )}
                       </button>
@@ -250,7 +250,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             onClick={() => setConfirmRemoveId(null)}
                             className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300"
                           >
-                            Vazgec
+                            Vazgeç
                           </button>
                         </div>
                       ) : (
@@ -260,7 +260,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                           className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-500/20"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
-                          <span>Cikar</span>
+                          <span>Çıkar</span>
                         </button>
                       )}
                     </div>
@@ -277,10 +277,10 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 <KeyRound className="h-4 w-4 text-purple-400" />
                 <div>
                   <h3 className="font-display text-sm font-semibold text-white">
-                    Tek Kullanimlik Davet Kodlari
+                    Tek Kullanımlık Davet Kodları
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Kodlar 72 saat gecerlidir ve yalnizca bir kez kullanilabilir.
+                    Kodlar 72 saat geçerlidir ve yalnızca bir kez kullanılabilir.
                   </p>
                 </div>
               </div>
@@ -292,16 +292,16 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7e22ce] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus className="h-3.5 w-3.5" />
-                <span>{isSquadFull ? 'Kontenjan Dolu (5/5)' : 'Yeni Davet Uret'}</span>
+                <span>{isSquadFull ? 'Kontenjan dolu (10/10)' : 'Yeni Davet Üret'}</span>
               </button>
             </div>
 
             <div className="mt-4 space-y-2">
               {loadingInvites ? (
-                <div className="text-xs text-slate-400">Davetler yukleniyor...</div>
+                <div className="text-xs text-slate-400">Davetler yükleniyor...</div>
               ) : invites.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-slate-800 py-4 text-center text-xs text-slate-500">
-                  Henuz olusturulmus davet kodu yok.
+                  Henüz oluşturulmuş davet kodu yok.
                 </div>
               ) : (
                 invites.map((inv) => {
@@ -317,7 +317,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                           {inv.code}
                         </span>
                         <span className="text-xs text-slate-400">
-                          {used ? 'Kullanildi' : expired ? 'Suresi Doldu' : 'Aktif'}
+                          {used ? 'Kullanıldı' : expired ? 'Süresi Doldu' : 'Aktif'}
                         </span>
                       </div>
 
@@ -331,7 +331,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             {copiedCode === inv.code ? (
                               <>
                                 <Check className="h-3.5 w-3.5 text-emerald-400" />
-                                <span>Kopyalandi</span>
+                                <span>Kopyalandı</span>
                               </>
                             ) : (
                               <>
@@ -345,7 +345,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             onClick={() => handleDeleteInvite(inv.code)}
                             className="rounded-md border border-rose-500/30 px-2.5 py-1 text-xs text-rose-300 hover:bg-rose-500/15"
                           >
-                            Iptal Et
+                            İptal Et
                           </button>
                         </div>
                       )}
@@ -358,11 +358,11 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
           {/* Squad Settings */}
           <section className="rounded-xl border border-slate-800 bg-[#101626] p-5">
-            <h3 className="font-display text-sm font-semibold text-white">Takim Ayarlari</h3>
+            <h3 className="font-display text-sm font-semibold text-white">Takım Ayarları</h3>
             <form onSubmit={handleSaveSquad} className="mt-4 space-y-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">Takim Adi</label>
+                  <label className="mb-1 block text-xs font-medium text-slate-300">Takım Adı</label>
                   <input
                     type="text"
                     required
@@ -387,7 +387,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-300">
-                  Takim Kurallari
+                  Takım Kuralları
                 </label>
                 <textarea
                   rows={2}
@@ -403,7 +403,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 disabled={savingSquad}
                 className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-white hover:bg-[#7e22ce] disabled:opacity-50"
               >
-                {savingSquad ? 'Kaydediliyor...' : 'Takim Ayarlarini Kaydet'}
+                {savingSquad ? 'Kaydediliyor...' : 'Takım Ayarlarını Kaydet'}
               </button>
             </form>
           </section>

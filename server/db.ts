@@ -101,21 +101,35 @@ if (!settingsRow) {
   ).run(
     'ALCATRAZ ZONE',
     'YOUR TEAM. YOUR ZONE. YOUR RULES.',
-    'Maksimum 10 ozel uye. Oda kodunu ekip içinde tut. Ses odasinda net ve saygili iletisim esastir.',
+    'Maksimum 10 özel üye. Oda kodunu ekip içinde tut. Ses odasında net ve saygılı iletişim esastır.',
     now
   );
 }
+
+// Update only untouched defaults on existing installations.
+db.prepare('UPDATE squad_settings SET rules = ? WHERE id = 1 AND rules = ?')
+  .run('Maksimum 10 özel üye. Oda kodunu ekip içinde tut. Ses odasında net ve saygılı iletişim esastır.', 'Maksimum 5 ozel uye. Davetsiz erisim yasaktir. Ses odasinda net ve saygili iletisim esastir.');
+db.prepare('UPDATE channels SET name = ?, description = ? WHERE id = ? AND name = ? AND description = ?')
+  .run('genel-sohbet', 'Takım ana sohbet ve koordinasyon kanalı', 'genel-sohbet', 'genel-sohbet', 'Takim ana sohbet ve koordinasyon kanali');
+db.prepare('UPDATE channels SET name = ?, description = ? WHERE id = ? AND name = ? AND description = ?')
+  .run('taktik-odasi', 'Oyun stratejileri, kadro ve maç notları', 'taktik-odasi', 'taktik-odasi', 'Oyun stratejileri, kadro ve mac notlari');
+db.prepare('UPDATE channels SET name = ?, description = ? WHERE id = ? AND name = ? AND description = ?')
+  .run('duyurular', 'Kurucu duyuruları ve ekip kuralları', 'duyurular', 'duyurular', 'Kurucu duyurulari ve ekip kurallari');
+db.prepare('UPDATE channels SET name = ?, description = ? WHERE id = ? AND name = ? AND description = ?')
+  .run('Ana Ses Odası', 'Takım sesli iletişim odası (Maks. 10 Kişi)', 'ana-ses-odasi', 'Ana Ses Odasi', 'Takim sesli iletisim odasi (Maks. 5 Kisi)');
+db.prepare('UPDATE channels SET name = ?, description = ? WHERE id = ? AND name = ? AND description = ?')
+  .run('Taktik Ses', 'Özel strateji ve maç ses odası', 'taktik-ses', 'Taktik Ses', 'Ozel strateji ve mac ses odasi');
 
 const channelCountRow = db.prepare('SELECT COUNT(*) AS cnt FROM channels').get() as { cnt: number };
 if (Number(channelCountRow.cnt) === 0) {
   const insertChannel = db.prepare(
     'INSERT INTO channels (id, name, type, description, position) VALUES (?, ?, ?, ?, ?)'
   );
-  insertChannel.run('genel-sohbet', 'genel-sohbet', 'text', 'Takim ana sohbet ve koordinasyon kanali', 1);
-  insertChannel.run('taktik-odasi', 'taktik-odasi', 'text', 'Oyun stratejileri, kadro ve mac notlari', 2);
-  insertChannel.run('duyurular', 'duyurular', 'text', 'Kurucu duyurulari ve ekip kurallari', 3);
-  insertChannel.run('ana-ses-odasi', 'Ana Ses Odasi', 'voice', 'Takim sesli iletisim odasi (Maks. 10 Kisi)', 4);
-  insertChannel.run('taktik-ses', 'Taktik Ses', 'voice', 'Ozel strateji ve mac ses odasi', 5);
+  insertChannel.run('genel-sohbet', 'genel-sohbet', 'text', 'Takım ana sohbet ve koordinasyon kanalı', 1);
+  insertChannel.run('taktik-odasi', 'taktik-odasi', 'text', 'Oyun stratejileri, kadro ve maç notları', 2);
+  insertChannel.run('duyurular', 'duyurular', 'text', 'Kurucu duyuruları ve ekip kuralları', 3);
+  insertChannel.run('ana-ses-odasi', 'Ana Ses Odası', 'voice', 'Takım sesli iletişim odası (Maks. 10 Kişi)', 4);
+  insertChannel.run('taktik-ses', 'Taktik Ses', 'voice', 'Özel strateji ve maç ses odası', 5);
 }
 
 export function getSquadSettings(): SquadSettings {
@@ -246,7 +260,7 @@ export function createAdminAtomic(params: {
         `msg-${createdAt}-welcome`,
         'duyurular',
         params.id,
-        'ALCATRAZ ZONE kuruldu. Maksimum 10 ozel uye kontenjani aktif — davet kodlari Yonetici Panelinden olusturulabilir.',
+        'ALCATRAZ ZONE kuruldu. Maksimum 10 özel üye kontenjanı aktif — davet kodları Yönetici Panelinden oluşturulabilir.',
         createdAt
       );
     }
@@ -377,7 +391,7 @@ export function listMessagesForChannel(channelId: string, limit = 100): ChatMess
   const rows = db
     .prepare(
       `SELECT m.id, m.channel_id, m.sender_id, m.content, m.created_at,
-              COALESCE(u.display_name, 'Silinmis Uye') AS sender_name,
+              COALESCE(u.display_name, 'Silinmiş Üye') AS sender_name,
               COALESCE(u.avatar_url, '') AS sender_avatar,
               COALESCE(u.role, 'member') AS sender_role
        FROM messages m
@@ -448,7 +462,7 @@ export function insertMessage(params: {
     id: params.id,
     channelId: params.channelId,
     senderId: params.senderId,
-    senderName: sender?.displayName ?? 'Uye',
+    senderName: sender?.displayName ?? 'Üye',
     senderAvatar: sender?.avatarUrl ?? '',
     senderRole: sender?.role ?? 'member',
     content: params.content,

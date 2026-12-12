@@ -185,7 +185,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
   }, [activeChannel, dmTargetUser]);
 
   const channelSubtitle = useMemo(() => {
-    if (dmTargetUser) return `@${dmTargetUser.username} ile ozel sohbet`;
+    if (dmTargetUser) return `@${dmTargetUser.username} ile özel sohbet`;
     return activeChannel?.description || squad.tagline;
   }, [activeChannel, dmTargetUser, squad.tagline]);
 
@@ -287,7 +287,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           }`}
         >
           <BookOpen className="h-3.5 w-3.5" />
-          <span>Takim Kurallari</span>
+          <span>Takım Kuralları</span>
         </button>
       </header>
 
@@ -326,11 +326,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
             </div>
             <h2 className="mt-4 font-display text-lg font-semibold text-white">
               {dmTargetUser
-                ? `${dmTargetUser.displayName} ile ozel sohbet baslangici`
-                : `#${channelTitle} kanalina hos geldin`}
+                ? `${dmTargetUser.displayName} ile özel sohbet baslangici`
+                : `#${channelTitle} kanalına hos geldin`}
             </h2>
             <p className="mt-1 max-w-md text-sm text-slate-400">
-              Bu alanda henuz mesaj yok. Ilk mesaji asagidan gonderebilirsin.
+              Bu alanda henüz mesaj yok. İlk mesajı aşağıdan gönderebilirsin.
             </p>
           </div>
         ) : (
@@ -366,7 +366,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
       <div className="relative shrink-0 border-t border-slate-800/80 bg-[#0b0f1a]/60 px-4 py-3">
         {showEmojiTray && (
           <div className="absolute right-4 bottom-20 z-30 w-72 rounded-xl border border-slate-700/80 bg-[#101626] p-3 shadow-2xl">
-            <div className="mb-2 text-xs font-medium text-slate-400">Hizli Emoji Ekle</div>
+            <div className="mb-2 text-xs font-medium text-slate-400">Hızlı Emoji Ekle</div>
             <div className="grid grid-cols-8 gap-1">
               {COMPOSER_EMOJIS.map((em) => (
                 <button
@@ -394,8 +394,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
             onKeyDown={handleKeyDown}
             placeholder={
               dmTargetUser
-                ? `${dmTargetUser.displayName} kullanicisina mesaj gonder...`
-                : `#${channelTitle} kanalina mesaj yaz...`
+                ? `${dmTargetUser.displayName} kullanıcısına mesaj gönder…`
+                : `#${channelTitle} kanalına mesaj yaz...`
             }
             className="max-h-32 min-h-[24px] flex-1 resize-none bg-transparent py-1 text-sm text-white placeholder:text-slate-500 focus:outline-none"
           />
@@ -403,8 +403,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           <button
             type="button"
             onClick={() => setShowEmojiTray((v) => !v)}
-            title="Emoji Sec"
-            aria-label="Emoji Sec"
+            title="Emoji Seç"
+            aria-label="Emoji Seç"
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-purple-300"
           >
             <Smile className="h-4 w-4" />
@@ -413,12 +413,12 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           <button
             type="submit"
             disabled={!draft.trim() || sending}
-            title="Mesaj Gonder"
-            aria-label="Mesaj Gonder"
+            title="Mesaj Gönder"
+            aria-label="Mesaj Gönder"
             className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#9333EA] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#7e22ce] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Send className="h-3.5 w-3.5" />
-            <span>Gonder</span>
+            <span>Gönder</span>
           </button>
         </form>
       </div>
