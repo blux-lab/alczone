@@ -610,7 +610,7 @@ export default function App() {
 
   if (!currentUser && bootstrap) {
     return (
-      <div className={rootPerfClasses}>
+      <div className={`az-cyberpunk ${rootPerfClasses}`}>
         <AuthPortal
           bootstrap={bootstrap}
           onAuthenticated={(user) => {
@@ -634,7 +634,7 @@ export default function App() {
   }
 
   return (
-    <div className={`flex h-screen w-screen overflow-hidden bg-[#070911] ${rootPerfClasses}`}>
+    <div className={`az-cyberpunk flex h-screen w-screen overflow-hidden bg-[#070911] ${rootPerfClasses}`}>
       <LeftSidebar
         squad={squad}
         currentUser={currentUser}
