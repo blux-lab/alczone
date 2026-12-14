@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Outfit", system-ui, sans-serif;
+  --font-display: "Oxanium", "Outfit", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -99,4 +99,123 @@ body,
 .az-paused *::before,
 .az-paused *::after {
   animation-play-state: paused !important;
+}
+
+
+/* ALCATRAZ ZONE cyberpunk interface theme */
+.az-cyberpunk {
+  --az-neon-cyan: #42e8ff;
+  --az-neon-pink: #ff4fda;
+  --az-neon-violet: #a855f7;
+  position: relative;
+  isolation: isolate;
+  background-color: #050711 !important;
+  background-image:
+    radial-gradient(ellipse at 50% -12%, rgba(124, 58, 237, .22), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(14, 165, 233, .12), transparent 40%);
+}
+.az-cyberpunk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    linear-gradient(rgba(66, 232, 255, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 232, 255, .12) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+.az-cyberpunk [class*="bg-[#070911]"] {
+  background-color: rgba(5, 8, 19, .92) !important;
+}
+.az-cyberpunk [class*="bg-[#0b0f1a]"] {
+  background-color: rgba(8, 13, 27, .94) !important;
+  backdrop-filter: blur(12px);
+}
+.az-cyberpunk [class*="bg-[#101626]"] {
+  background-color: rgba(12, 18, 36, .92) !important;
+}
+.az-cyberpunk [class*="bg-[#151d31]"] {
+  background-color: rgba(17, 25, 47, .94) !important;
+}
+.az-cyberpunk [class*="border-slate-800"],
+.az-cyberpunk [class*="border-slate-700"] {
+  border-color: rgba(74, 211, 255, .2) !important;
+}
+.az-cyberpunk [class*="bg-purple-600/20"],
+.az-cyberpunk [class*="bg-sky-500/15"] {
+  background-color: rgba(34, 211, 238, .12) !important;
+  box-shadow: inset 2px 0 var(--az-neon-cyan), 0 0 20px rgba(34, 211, 238, .08);
+}
+.az-cyberpunk [class*="text-purple-400"] {
+  color: #e879f9 !important;
+}
+.az-cyberpunk [class*="text-sky-400"] {
+  color: #67e8f9 !important;
+}
+.az-cyberpunk [class*="rounded-xl"][class*="border"] {
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, .04), 0 10px 28px rgba(0, 0, 0, .18);
+}
+.az-cyberpunk button:not(:disabled) {
+  transition: transform 140ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+.az-cyberpunk button:not(:disabled):hover {
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, .22));
+}
+.az-cyberpunk button:focus-visible,
+.az-cyberpunk input:focus-visible,
+.az-cyberpunk textarea:focus-visible,
+.az-cyberpunk select:focus-visible {
+  outline: 2px solid var(--az-neon-cyan);
+  outline-offset: 2px;
+}
+.az-cyberpunk input[type="range"] {
+  accent-color: var(--az-neon-cyan);
+}
+.az-cyberpunk [role="dialog"] > div {
+  border-color: rgba(66, 232, 255, .3) !important;
+  box-shadow: 0 0 55px rgba(124, 58, 237, .2), 0 0 24px rgba(14, 165, 233, .08);
+}
+.az-cyberpunk .voice-ring-glow {
+  inset: -4px;
+  border-width: 2px;
+  border-color: rgba(66, 232, 255, .98);
+  box-shadow: 0 0 8px rgba(66, 232, 255, .95), 0 0 20px rgba(168, 85, 247, .75), 0 0 34px rgba(255, 79, 218, .4);
+}
+.az-cyberpunk .voice-ring-glow::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(255, 79, 218, .78);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(.9);
+  box-shadow: 0 0 15px rgba(255, 79, 218, .45);
+}
+.az-cyberpunk .voice-ring[data-speaking="true"] .voice-ring-glow {
+  animation: az-neon-voice-pulse 680ms ease-in-out infinite alternate;
+}
+.az-cyberpunk .voice-ring[data-speaking="true"] .voice-ring-glow::after {
+  opacity: calc(.35 + var(--voice-level, .3) * .55);
+  transform: scale(calc(1 + var(--voice-level, .15) * .2));
+  animation: az-neon-voice-orbit 1.2s ease-in-out infinite;
+}
+@keyframes az-neon-voice-pulse {
+  from { box-shadow: 0 0 8px rgba(66, 232, 255, .72), 0 0 18px rgba(168, 85, 247, .55), 0 0 30px rgba(255, 79, 218, .28); }
+  to { box-shadow: 0 0 16px rgba(66, 232, 255, 1), 0 0 30px rgba(168, 85, 247, .92), 0 0 48px rgba(255, 79, 218, .58); }
+}
+@keyframes az-neon-voice-orbit {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(34deg); }
+}
+@media (max-width: 760px) {
+  .az-cyberpunk::before { background-size: 26px 26px; opacity: .13; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .az-cyberpunk .voice-ring[data-speaking="true"] .voice-ring-glow,
+  .az-cyberpunk .voice-ring[data-speaking="true"] .voice-ring-glow::after {
+    animation: none !important;
+  }
 }
